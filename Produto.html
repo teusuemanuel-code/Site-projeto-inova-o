@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="colmeia.png" type="image/x-icon">
+    <link rel="stylesheet" href="style3.css">
+    <title>Produto | Tech Hoppers</title>
+
+    <style>
+        /* ===== Estilos desta página (vêm depois do style3.css, então têm prioridade) ===== */
+        :root {
+            --mel: #F5A623;
+            --mel-escuro: #D4860B;
+            --marrom: #3B2A1A;
+            --creme: #FFF8E7;
+            --branco: #FFFFFF;
+            --texto: #4A3B2C;
+            --sombra: 0 6px 20px rgba(59, 42, 26, 0.12);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--texto);
+            background-color: var(--creme);
+            /* padrão de favo de mel bem suave no fundo */
+            background-image:
+                radial-gradient(circle at 25% 25%, rgba(245,166,35,0.07) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(245,166,35,0.07) 2px, transparent 2px);
+            background-size: 40px 40px;
+            line-height: 1.6;
+        }
+
+        /* ----- Cabeçalho ----- */
+        header {
+            background: linear-gradient(135deg, var(--marrom), #5C4128);
+            color: var(--branco);
+            text-align: center;
+            padding: 40px 20px 32px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.6rem;
+            letter-spacing: 1px;
+            color: var(--mel);
+        }
+        header p {
+            margin: 8px 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* ----- Menu ----- */
+        nav {
+            background: var(--mel);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        nav a {
+            color: var(--marrom);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+        nav a:hover { background: rgba(255,255,255,0.4); }
+        nav a.ativo {
+            background: var(--marrom);
+            color: var(--mel);
+        }
+
+        /* ----- Layout principal ----- */
+        .pagina {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 32px 20px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 28px;
+        }
+        .conteudo { display: flex; flex-direction: column; gap: 28px; }
+
+        .cartao {
+            background: var(--branco);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--sombra);
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 2rem;
+            color: var(--marrom);
+        }
+        h3 {
+            color: var(--marrom);
+            border-left: 5px solid var(--mel);
+            padding-left: 10px;
+        }
+
+        /* ----- Produto ----- */
+        .produto {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .produto img,
+        .ilustracao-kit {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 16px;
+            background: var(--creme);
+        }
+        .preco {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--mel-escuro);
+            margin: 0;
+        }
+        .preco small {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--texto);
+        }
+        .sensores {
+            list-style: none;
+            padding: 0;
+            margin: 14px 0;
+        }
+        .sensores li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #EADBC0;
+        }
+        .sensores li::before {
+            content: "⬢ ";
+            color: var(--mel);
+        }
+        .botao {
+            display: inline-block;
+            background: var(--mel);
+            color: var(--marrom);
+            font-weight: 700;
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 30px;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .botao:hover {
+            background: var(--mel-escuro);
+            color: var(--branco);
+            transform: translateY(-2px);
+        }
+
+        /* ----- Planos ----- */
+        .planos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .plano {
+            border: 2px solid #F0E2C8;
+            border-radius: 14px;
+            padding: 22px 18px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .plano:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--sombra);
+        }
+        .plano h4 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--marrom);
+        }
+        .plano .periodo {
+            font-size: 0.85rem;
+            color: #8C7A66;
+        }
+        .plano .valor {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--mel-escuro);
+            margin: 12px 0;
+        }
+        .plano .valor span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--texto);
+        }
+        .plano ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+        .plano li {
+            padding: 6px 0;
+            font-size: 0.95rem;
+        }
+        .plano li::before {
+            content: "✔ ";
+            color: #2F9E44;
+            font-weight: bold;
+        }
+        .plano.destaque {
+            border-color: var(--mel);
+            background: #FFFCF3;
+        }
+        .selo {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--mel);
+            color: var(--marrom);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        /* ----- Barra lateral ----- */
+        aside { display: flex; flex-direction: column; gap: 20px; }
+        aside .cartao { padding: 22px; }
+        aside h3 { margin-top: 0; font-size: 1.15rem; }
+        aside p { margin: 0 0 10px; font-size: 0.95rem; }
+        .destaque-numero {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--mel-escuro);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .lista-lateral {
+            padding-left: 18px;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        .lista-lateral li { margin-bottom: 8px; }
+        .alerta {
+            background: var(--marrom);
+            color: var(--creme);
+        }
+        .alerta h3 { color: var(--mel); border-color: var(--mel); }
+
+        /* ----- Rodapé ----- */
+        footer {
+            background: var(--marrom);
+            color: var(--creme);
+            text-align: center;
+            padding: 22px;
+            font-size: 0.9rem;
+        }
+
+        /* ----- Celular / tela pequena ----- */
+        @media (max-width: 900px) {
+            .pagina { grid-template-columns: 1fr; }
+            .planos { grid-template-columns: 1fr; gap: 26px; }
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .produto { grid-template-columns: 1fr; }
+            .cartao { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Tech Hoppers</h1>
+        <p>Buscando um mundo inovador e tecnológico na apicultura</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="Sobre.html">Sobre</a>
+        <a href="Produto.html" class="ativo" aria-current="page">Produto</a>
+        <a href="Equipe.html">Equipe</a>
+        <a href="NIT.html">NIT</a>
+    </nav>
+
+    <div class="pagina">
+        <main class="conteudo">
+
+            <!-- ===== Produto ===== -->
+            <article class="cartao">
+                <h2>Colmeia Inteligente</h2>
+
+                <h3>Descrição</h3>
+                <p>
+                    A <strong>Colmeia Inteligente</strong> é mais do que um simples dispositivo: ela é a chave para um
+                    manejo apícola sustentável, lucrativo e eficiente. Nosso diferencial está em
+                    <strong>transformar dados em decisões</strong>, oferecendo informações em tempo real que permitem ao
+                    apicultor agir com precisão, evitar perdas e aumentar a produção de mel.
+                </p>
+                <p>
+                    A combinação de sensores e um aplicativo intuitivo permite que cada apicultor, independentemente do
+                    tamanho da sua operação, tenha um nível de controle e informação que antes era inacessível. O sistema
+                    reúne monitoramento completo e relatórios personalizados, com gráficos da produção ao longo do tempo
+                    que ajudam a identificar padrões sazonais e ajustar estratégias.
+                </p>
+                <p>
+                    Além de aumentar a produtividade, a solução ajuda a <strong>proteger as abelhas</strong> e garante um
+                    manejo sustentável.
+                </p>
+
+                <div class="produto">
+                    <!-- Ilustração do kit de sensores (desenhada em SVG, não precisa de arquivo de imagem) -->
+                    <svg class="ilustracao-kit" viewBox="0 0 420 360" role="img"
+                         aria-label="Ilustração da Colmeia Inteligente com sensores de temperatura, umidade, deslocamento e peso">
+                        <defs>
+                            <linearGradient id="madeira" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0" stop-color="#F7B544"/>
+                                <stop offset="1" stop-color="#E09A1F"/>
+                            </linearGradient>
+                            <pattern id="favo" width="24" height="21" patternUnits="userSpaceOnUse">
+                                <path d="M6 0h12l6 10.5-6 10.5H6L0 10.5z" fill="none" stroke="#F5A623" stroke-opacity="0.18" stroke-width="1.5"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- fundo -->
+                        <rect width="420" height="360" rx="18" fill="#FFF8E7"/>
+                        <rect width="420" height="360" rx="18" fill="url(#favo)"/>
+
+                        <!-- sombra -->
+                        <ellipse cx="200" cy="322" rx="130" ry="10" fill="#3B2A1A" opacity="0.12"/>
+
+                        <!-- balança (sensor de peso) -->
+                        <rect x="85" y="286" width="230" height="28" rx="8" fill="#3B2A1A"/>
+                        <rect x="230" y="292" width="70" height="16" rx="4" fill="#1E1F26"/>
+                        <text x="265" y="304" font-family="Consolas, monospace" font-size="12" font-weight="bold"
+                              fill="#8CE99A" text-anchor="middle">42,5 kg</text>
+
+                        <!-- tampa -->
+                        <path d="M100 92 L300 92 L312 110 L88 110 Z" fill="#5C4128"/>
+                        <!-- caixas da colmeia -->
+                        <rect x="100" y="110" width="200" height="56" rx="4" fill="url(#madeira)" stroke="#B8740A" stroke-width="2"/>
+                        <rect x="100" y="168" width="200" height="56" rx="4" fill="url(#madeira)" stroke="#B8740A" stroke-width="2"/>
+                        <rect x="100" y="226" width="200" height="60" rx="4" fill="url(#madeira)" stroke="#B8740A" stroke-width="2"/>
+                        <!-- alças -->
+                        <rect x="180" y="132" width="40" height="8" rx="4" fill="#B8740A"/>
+                        <rect x="180" y="190" width="40" height="8" rx="4" fill="#B8740A"/>
+                        <!-- entrada -->
+                        <rect x="160" y="270" width="80" height="10" rx="5" fill="#3B2A1A"/>
+
+                        <!-- abelhinhas -->
+                        <g>
+                            <ellipse cx="262" cy="262" rx="7" ry="5" fill="#3B2A1A"/>
+                            <rect x="259" y="257" width="2" height="10" fill="#F5A623"/>
+                            <ellipse cx="260" cy="255" rx="5" ry="3" fill="#FFFFFF" opacity="0.85"/>
+                        </g>
+                        <g>
+                            <ellipse cx="320" cy="250" rx="7" ry="5" fill="#3B2A1A"/>
+                            <rect x="317" y="245" width="2" height="10" fill="#F5A623"/>
+                            <ellipse cx="318" cy="243" rx="5" ry="3" fill="#FFFFFF" opacity="0.85"/>
+                        </g>
+
+                        <!-- módulo central (envia os dados) -->
+                        <rect x="168" y="62" width="64" height="30" rx="6" fill="#4C6EF5"/>
+                        <circle cx="184" cy="77" r="4" fill="#8CE99A"/>
+                        <rect x="194" y="73" width="28" height="8" rx="3" fill="#FFFFFF" opacity="0.6"/>
+                        <!-- ondas de sinal -->
+                        <path d="M186 50 Q200 38 214 50" fill="none" stroke="#4C6EF5" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M178 40 Q200 22 222 40" fill="none" stroke="#4C6EF5" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+
+                        <!-- sensor de temperatura (esquerda) -->
+                        <line x1="100" y1="140" x2="62" y2="140" stroke="#3B2A1A" stroke-width="2" stroke-dasharray="4 3"/>
+                        <circle cx="42" cy="140" r="22" fill="#FFFFFF" stroke="#FA5252" stroke-width="3"/>
+                        <rect x="38" y="126" width="8" height="18" rx="4" fill="#FA5252"/>
+                        <circle cx="42" cy="148" r="6" fill="#FA5252"/>
+
+                        <!-- sensor de umidade (esquerda) -->
+                        <line x1="100" y1="215" x2="62" y2="215" stroke="#3B2A1A" stroke-width="2" stroke-dasharray="4 3"/>
+                        <circle cx="42" cy="215" r="22" fill="#FFFFFF" stroke="#1C7ED6" stroke-width="3"/>
+                        <path d="M42 201 C35 211 33 216 33 220 a9 9 0 0 0 18 0 C51 216 49 211 42 201 Z" fill="#1C7ED6"/>
+
+                        <!-- sensor de deslocamento (direita) -->
+                        <line x1="300" y1="160" x2="338" y2="160" stroke="#3B2A1A" stroke-width="2" stroke-dasharray="4 3"/>
+                        <circle cx="358" cy="160" r="22" fill="#FFFFFF" stroke="#5F3DC4" stroke-width="3"/>
+                        <path d="M346 160 h24 M362 152 l8 8 -8 8 M354 152 l-8 8 8 8" fill="none" stroke="#5F3DC4"
+                              stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                        <!-- legendas -->
+                        <g font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#3B2A1A" text-anchor="middle">
+                            <text x="42" y="178">Temperatura</text>
+                            <text x="42" y="253">Umidade</text>
+                            <text x="358" y="198">Deslocamento</text>
+                            <text x="200" y="340">Balança (peso)</text>
+                        </g>
+                    </svg>
+                    <div>
+                        <p class="preco">R$ 540,00 <small>kit completo de sensores</small></p>
+                        <ul class="sensores">
+                            <li><strong>Temperatura</strong> – interna da colmeia</li>
+                            <li><strong>Umidade</strong> – controle do ambiente</li>
+                            <li><strong>Deslocamento</strong> – alerta de movimento ou queda</li>
+                            <li><strong>Peso (balança)</strong> – acompanha a produção de mel</li>
+                        </ul>
+                        <p>
+                            Todos os sensores são <strong>autoinstaláveis</strong>, acoplados à sua colmeia e acompanhados de
+                            um manual de instalação.
+                        </p>
+                        <a href="NIT.html" class="botao">Quero saber mais</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== Planos ===== -->
+            <article class="cartao">
+                <h3>Planos do aplicativo</h3>
+
+                <div class="planos">
+                    <div class="plano">
+                        <h4>Básico</h4>
+                        <span class="periodo">Semestral</span>
+                        <p class="valor">R$ 49,90 <span>/mês</span></p>
+                        <ul>
+                            <li>Monitoramento em tempo real</li>
+                            <li>Relatórios de até 30 dias</li>
+                        </ul>
+                    </div>
+
+                    <div class="plano destaque">
+                        <span class="selo">MAIS ESCOLHIDO</span>
+                        <h4>Intermediário</h4>
+                        <span class="periodo">Anual</span>
+                        <p class="valor">R$ 99,90 <span>/mês</span></p>
+                        <ul>
+                            <li>Monitoramento em tempo real</li>
+                            <li>Relatórios de até 1 ano</li>
+                            <li>Alertas de ameaças</li>
+                        </ul>
+                    </div>
+
+                    <div class="plano">
+                        <h4>Premium</h4>
+                        <span class="periodo">Vitalício</span>
+                        <p class="valor">R$ 199,90 <span>/mês</span></p>
+                        <ul>
+                            <li>Monitoramento em tempo real</li>
+                            <li>Relatórios sem limite de tempo</li>
+                            <li>Alertas de ameaças</li>
+                            <li>Previsão da produção</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+        </main>
+
+        <!-- ===== Barra lateral (substitui o Lorem Ipsum) ===== -->
+        <aside>
+            <div class="cartao">
+                <h3>Por que as abelhas importam?</h3>
+                <div class="destaque-numero">3 em 4</div>
+                <p>
+                    tipos de cultivos alimentares do mundo dependem, em algum grau, da polinização feita por animais,
+                    principalmente abelhas. Cuidar das colmeias é cuidar da produção de alimentos.
+                </p>
+            </div>
+
+            <div class="cartao">
+                <h3>O que cada sensor revela</h3>
+                <ul class="lista-lateral">
+                    <li><strong>Temperatura:</strong> as abelhas mantêm a área da cria perto de 35 °C. Mudanças fortes
+                        podem indicar colônia fraca ou doente.</li>
+                    <li><strong>Umidade:</strong> excesso favorece fungos e prejudica o mel.</li>
+                    <li><strong>Peso:</strong> mostra a entrada de néctar, o momento certo da colheita e quedas bruscas,
+                        que podem indicar enxameação.</li>
+                    <li><strong>Deslocamento:</strong> avisa se a colmeia foi movida, tombada ou furtada.</li>
+                </ul>
+            </div>
+
+            <div class="cartao alerta">
+                <h3>Menos visitas, menos estresse</h3>
+                <p>
+                    Cada vez que a colmeia é aberta, as abelhas se estressam e o apicultor perde tempo. Com o monitoramento
+                    remoto, você só vai ao apiário quando realmente precisa.
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        Site desenvolvido pela equipe <strong>Tech Hoppers</strong> para a disciplina Programação Web
+    </footer>
+
+</body>
+</html>
